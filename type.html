@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <title>💐 20/10 tui chỉ biết💐</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, #ffc0cb, #fff0f5);
+      font-family: 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 50px;
+      color: #e91e63;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+      animation: fadeIn 2s ease-in-out;
+    }
+
+    p {
+      font-size: 22px;
+      color: #880e4f;
+      margin-bottom: 30px;
+    }
+
+    button {
+      font-size: 20px;
+      padding: 12px 28px;
+      border-radius: 30px;
+      background-color: #f06292;
+      color: white;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.3s;
+    }
+
+    button:hover {
+      transform: scale(1.1);
+      background-color: #ec407a;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .flower {
+      position: absolute;
+      font-size: 24px;
+      animation: float 10s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      from { transform: translateY(100vh) rotate(0deg); }
+      to { transform: translateY(-10vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>💐 Chúc Xuân luôn vui vẻ và xinh đẹp 20/10 💐</h1>
+  <p>Luôn thành công và tiến bước nhé (Dù cho tui không phải là người phù hợp với bà !) 🎀</p>
+
+  <button onclick="playMusic()">🎵 Bật nhạc</button>
+
+  <audio id="music" loop>
+    <source src="/Users/vanphat/Downloads/Download-2.mp4" type="audio/mpeg">
+    Trình duyệt không hỗ trợ phát nhạc.
+  </audio>
+
+  <script>
+    function playMusic() {
+      const music = document.getElementById("music");
+      music.play().then(() => {
+        alert("🎧 Nhạc đang phát! Bật loa để thưởng thức nhé ❤️");
+      }).catch(() => {
+        alert("⚠️ Trình duyệt đang chặn âm thanh. Bấm lại nút 1 lần nữa nha!");
+      });
+    }
+
+    // 🌸 Tạo hiệu ứng hoa bay
+    const emojis = ['🌸','🌹','🌷','🌼','💮','🌺'];
+    function createFlower() {
+      const flower = document.createElement('div');
+      flower.classList.add('flower');
+      flower.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+      flower.style.left = Math.random() * 100 + 'vw';
+      flower.style.animationDuration = (8 + Math.random() * 5) + 's';
+      document.body.appendChild(flower);
+      setTimeout(() => flower.remove(), 10000);
+    }
+    setInterval(createFlower, 400);
+  </script>
+</body>
+</html>
